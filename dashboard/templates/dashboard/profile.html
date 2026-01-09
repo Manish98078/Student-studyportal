@@ -1,0 +1,90 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+<section class="text-center">
+    <div class="container">
+        
+        {% if not todos_done %}
+            <h2 class="mt-4">Due ToDos</h2>
+            <table class="table table-striped table-bordered table-hover table-dark">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for todo in todos %}
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td>{{ todo.title }}</td>
+                        <td>
+                            <a href="{% url 'update-todo' todo.id %}">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" {% if todo.is_finished %}checked{% endif %}>
+                                    <label class="form-check-label text-light">
+                                        Mark as Completed
+                                    </label>
+                                </div>
+                            </a>
+                        </td>
+                        <td><a href="{% url 'delete-todo' todo.id %}" class="text-danger"><i class="fa fa-trash fa-2x"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h3 class="mt-4">All ToDos are completed!!!!</h3>
+        {% endif %}
+        
+        <a href="{% url 'todo' %}" class="btn btn-danger">Go to ToDo</a>
+        <br><hr>
+
+        {% if not homework_done %}
+            <h2 class="mt-4">Due Homeworks</h2>
+            <table class="table table-striped table-bordered table-hover table-dark">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Due</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for homework in homeworks %}
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td>{{ homework.subject }}</td>
+                        <td>{{ homework.title }}</td>
+                        <td>{{ homework.description }}</td>
+                        <td>{{ homework.due }}</td>
+                        <td>
+                            <a href="{% url 'update-homework' homework.id %}">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" {% if homework.is_finished %}checked{% endif %}>
+                                    <label class="form-check-label text-light">
+                                        Done
+                                    </label>
+                                </div>
+                            </a>
+                        </td>
+                        <td><a href="{% url 'delete-homework' homework.id %}" class="text-danger"><i class="fa fa-trash fa-2x"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h3 class="mt-4">All Homeworks are completed!!!!</h3>
+        {% endif %}
+        
+        <a href="{% url 'homework' %}" class="btn btn-danger">Go to Homeworks</a>
+    </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,42 @@
+{% extends 'dashboard/base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="row">
+    {% for note in notes %}
+    <div class="col-md-3 mb-4">
+        <div class="card shadow border-0" style="border-radius: 10px;">
+            <a href="{% url 'notes-details' note.id %}" style="text-decoration: none;">
+                <div class="card-header border-0" style="background-color: #add8e6; border-radius: 10px 10px 0 0;">
+                    <h5 class="card-title text-dark mb-0">{{ note.title }}</h5>
+                </div>
+            </a>
+            
+            <div class="card-body">
+                <p class="card-text text-muted">{{ note.description|truncatechars:100 }}</p>
+            </div>
+            
+            <div class="card-footer bg-white border-0">
+                <a href="{% url 'delete-note' note.id %}" class="text-dark">
+                    <i class="fas fa-trash-alt fa-lg"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<hr class="my-5">
+
+<div class="row pb-5">
+    <div class="col-md-12">
+        <h2 class="mb-4">Create Notes</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button class="btn btn-primary px-4" type="submit">Create</button>
+        </form>
+    </div>
+</div>
+
+{% endblock content %}

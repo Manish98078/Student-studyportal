@@ -1,0 +1,39 @@
+{% extends 'dashboard/base.html' %}
+{% load crispy_forms_tags %} {% block content %}
+<div class="container text-center mb-5">
+    <h2 class="mb-4">Unit Converter</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div class="card p-4 mb-4 shadow-sm border-0 bg-light">
+            <h5 class="text-secondary">Measurement*</h5>
+            <div class="d-flex justify-content-center">
+                {{ form.measurement }}
+            </div>
+            <button class="btn btn-info mt-3 w-25 mx-auto text-white" type="submit">Select</button>
+        </div>
+
+        {% if input %}
+        <div class="card p-5 shadow-sm border-0">
+            <div class="row g-3 align-items-center mb-4">
+                <div class="col-md-4">{{ m_form.input|as_crispy_field }}</div>
+                <div class="col-md-4">{{ m_form.measure1|as_crispy_field }}</div>
+                <div class="col-md-4">{{ m_form.measure2|as_crispy_field }}</div>
+            </div>
+            
+            {% if answer %}
+            <div class="mb-4">
+                <div class="alert alert-info d-inline-block px-5 py-3 border-0 shadow-sm">
+                    <h4 class="text-dark mb-0" style="font-weight: 600;">{{ answer }}</h4>
+                </div>
+            </div>
+            {% endif %}
+
+            <div>
+                <button class="btn btn-outline-info px-5" type="submit" name="input">Convert</button>
+            </div>
+        </div>
+        {% endif %}
+    </form>
+</div>
+{% endblock content %}

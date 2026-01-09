@@ -1,0 +1,51 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+{% block content %}
+
+<section class='text-center container'>
+    <h2>Search books and browse your favorite</h2>
+    <p>just enter the search query to obtain the results</p>
+    
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="input-group mb-3 justify-content-center">
+            {{ form.text.label_tag }}
+            <span class="ms-2">{{ form.text }}</span>
+            <input class="btn btn-danger ms-2" type="submit" value="Submit">
+        </div>
+    </form><br>  
+
+    {% for result in results %}
+    <a href="{{ result.preview }}" target="_blank" style="text-decoration: none; color: inherit;">
+        <div class="card mb-4" style="background-color: #0d1b4d; color: white; border: none; border-radius: 0; box-shadow: 10px 10px 20px rgba(0,0,0,0.6);">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        {% if result.thumbnail %}
+                        <img class="img-fluid" src="{{ result.thumbnail }}" alt="{{ result.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-9 text-start">
+                        <div class="text-end">
+                            <h3 class="p-0 m-0">{{ result.title }}</h3>
+                            <b><u><h5 class="p-0 m-0">{{ result.subtitle }}</h5></u></b>
+                        </div>
+
+                        <h6 class="p-0 mt-3" style="font-weight: 300; line-height: 1.4;">
+                            {{ result.description|truncatechars:300 }}
+                        </h6>
+                        
+                        <div class="mt-4">
+                            <h6 class="m-0">Category: {{ result.categories|join:", " }}</h6>
+                            <h6 class="m-0">Pages: {{ result.count }}</h6>
+                            <h6 class="m-0">Rating: {{ result.rating }}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+
+{% endblock content %}

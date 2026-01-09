@@ -1,0 +1,48 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+{% block content %}
+
+<section class='text-center container'>
+    <h2>Search articles in wikipedia</h2>
+    <p>Just enter the search query to obtain the results</p>
+    
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="input-group mb-3 justify-content-center">
+            {{ form.text.label_tag }}
+            <span class="ms-2">{{ form.text }}</span>
+            <button class="btn btn-danger ms-2" type="submit">Submit</button>
+        </div>
+    </form><br>
+
+    {% if error %}
+    <div class="alert alert-warning col-md-6 offset-md-3">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if title %}
+    <div class="container">
+        <div class="card p-0 mt-5" style="box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: none; border-radius: 10px; overflow: hidden;">
+            <a href="{{ link }}" class="p-0 m-0 text-dark text-decoration-none" target="_blank">
+                <div class="card-header bg-white p-4">
+                    <h2 class="display-4" style="font-weight: 600;">{{ title }}</h2>
+                    <h6 class="text-primary">{{ link }}</h6>
+                </div>
+            </a>
+
+            <hr class="p-0 m-0">
+            <div class="card-body">
+                <p class="description m-4 p-2 text-start" style="font-size: 1.15rem; line-height: 1.7; color: #333;">
+                    {{ details }}
+                </p>
+            </div>
+            <div class="card-footer bg-light text-end">
+                <small>Source: Wikipedia</small>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock content %}

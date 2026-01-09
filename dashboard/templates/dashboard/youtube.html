@@ -1,0 +1,37 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+{% load crispy_forms_tags %}
+
+{% block content %}
+<section class='text-center container'>
+    <h2>Search Videos on YouTube</h2>
+    <div class="d-flex justify-content-center">
+        <form action="" method="post" class="form-inline">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <input class="btn btn-danger ml-2" type="submit" value="Submit">
+        </form>
+    </div>
+    <br>
+
+    {% for result in results %}
+    <a href="{{ result.link }}" target="_blank" style="text-decoration: none;">
+        <div class="card shadow mb-3">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        <img class="img-fluid rounded" src="{{ result.thumbnail }}" alt="">
+                    </div>
+                    <div class="col-md-7 text-left" style="text-align: left;">
+                        <h3 class="text-dark">{{ result.title }}</h3>
+                        <h5 class="text-primary">{{ result.channel }}</h5>
+                        <p class="text-muted">{{ result.description|truncatechars:150 }}</p>
+                        <h6><b>Views:</b> {{ result.views }} | <b>Published:</b> {{ result.published }}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+{% endblock content %}

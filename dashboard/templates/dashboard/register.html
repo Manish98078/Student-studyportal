@@ -1,0 +1,32 @@
+{% extends 'dashboard/base.html' %}
+{% load crispy_forms_tags %} 
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <form method="POST">
+            {% csrf_token %}
+            <fieldset>
+              <h2 class="border-bottom pb-2 mb-4">Join Today</h2>
+              {{ form|crispy }}
+            </fieldset>
+            
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-info text-white" type="submit">Sign Up</button>
+            </div>
+          </form>
+          
+          <div class="border-top pt-3 mt-4 text-center">
+            <small class="text-muted">
+              Already have an account? <a class="fw-bold ms-1" href="{% url 'login' %}">Sign In</a>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

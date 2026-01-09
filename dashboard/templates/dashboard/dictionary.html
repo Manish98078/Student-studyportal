@@ -1,0 +1,47 @@
+{% extends 'dashboard/base.html' %} 
+{% block content %}
+<section class='text-center container'>
+    <h2>Student Dictionary</h2>
+    <p>Enter any word to get the phonetics, definition and an example for the word</p>
+    
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="input-group mb-3 justify-content-center">
+            {{ form.text.label_tag }}
+            <span class="ms-2">{{ form.text }}</span>
+            <button class="btn btn-danger ms-2" type="submit">Submit</button>
+        </div>
+    </form><br>
+
+    {% if input %}
+    <div class="card p-4 mb-5" style="box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: none;">
+        <div class="custom-header">
+            <h2 class="display-4">{{ input }}</h2>
+            <h6 class="text-secondary">{{ phonetics }}</h6>
+            {% if audio %}
+            <audio id="player" src="{{ audio }}"></audio>
+            <a onclick="document.getElementById('player').play()"><i class='fa fa-volume-up fa-2x text-dark' style="cursor: pointer;"></i></a>
+            {% endif %}
+        </div>
+
+        <hr>
+
+        <div class="text-left mt-3">
+            <h4><b>Definition:</b> {{ definition }}</h4>
+            <h4><b>Example:</b> {{ example }}</h4>
+            <h4 class="mt-3"><b>Synonyms:</b> 
+                {% for synonym in synonyms %}
+                    <span class="badge badge-secondary">{{ synonym }}</span>
+                {% empty %}
+                    None
+                {% endfor %}
+            </h4>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <h2 class="text-danger">Sorry, word not found or API error</h2>
+    {% endif %}
+</section>
+{% endblock content %}
